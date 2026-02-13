@@ -1,0 +1,44 @@
+package com.vcube.controller;
+
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+import com.vcube.dao.StudentDao;
+import com.vcube.dto.Student;
+
+
+@WebServlet("/StudentController")
+public class StudentController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		System.out.println("welcome to servlet");
+		
+		String fullname=request.getParameter("fullname");
+		String username=request.getParameter("username");
+		String password=request.getParameter("password");
+		
+		Student s=new Student();
+		s.setFullname(fullname);
+		s.setUsername(username);
+		s.setPassword(password);
+		
+		StudentDao sd=new StudentDao();
+		String status=sd.insertstudent(s);
+		
+		if(status.equals("success")) {
+			RequestDispatcher rd=request.getRequestDispatcher("login.jsp");
+			rd.forward(request, response);
+		}else {
+			RequestDispatcher rd=request.getRequestDispatcher("index.jsp");
+			rd.forward(request, response);
+		}
+	}
+
+}
